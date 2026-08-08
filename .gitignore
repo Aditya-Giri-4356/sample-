@@ -22,5 +22,6 @@ DEPLOYMENT_LOG.md
 
 # ===== Local dev / test data =====
 _data/
+storage/
 setup_test_users.php
 .gemini/

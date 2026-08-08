@@ -9,7 +9,19 @@
  */
 
 // ── Storage constants ──────────────────────────────────────────────────────
-define('PROJECT_DIR', '/srv/project');
+if (!defined('PROJECT_DIR')) {
+    $dir = '/srv/project';
+    if (!is_dir($dir)) {
+        @mkdir($dir, 0775, true);
+    }
+    if (!is_dir($dir) || !is_writable($dir)) {
+        $dir = __DIR__ . '/storage';
+        if (!is_dir($dir)) {
+            @mkdir($dir, 0775, true);
+        }
+    }
+    define('PROJECT_DIR', $dir);
+}
 define('BASE_DIR', PROJECT_DIR . '/');
 define('UPLOAD_QUOTA', 200 * 1024 * 1024); // 200 MB per user
 define('MAX_UPLOAD_SIZE', 200 * 1024 * 1024); // 200 MB single-file limit
